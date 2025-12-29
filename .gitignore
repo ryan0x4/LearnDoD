@@ -1,0 +1,26 @@
+# Compiled binaries
+particle_oop
+particle_dod
+particle_dod_branchless
+particle_dod_simd
+benchmark
+benchmark2
+benchmark3
+benchmark_unpredictable
+
+# Object files
+*.o
+
+# Assembly output
+*.s
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
