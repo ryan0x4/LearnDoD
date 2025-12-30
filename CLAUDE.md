@@ -222,46 +222,51 @@ Student will ask to save progress. Update:
 
 ---
 
-## 🎓 Phase 4 Preview: Entity-Component Systems
+## 🎓 Phase 4 Complete: Entity-Component Systems
 
-### Approach to Take
+### Completed Steps
 
-**Step 1: Build OOP Baseline**
-- Have student implement inheritance-based game entities
-- Virtual functions for polymorphism
-- Measure baseline performance
+**Step 1: OOP Baseline** ✅
+- Student implemented inheritance-based game entities
+- Virtual functions for polymorphism (function pointers)
+- Enemy AI chase behavior with reciprocal distance optimization
+- Baseline: 0.186s for 10,000 frames
 
-**Step 2: Simple ECS**
-- Transform to component arrays
-- Student implements basic query/iteration
-- Measure improvement (expect 3-5x)
+**Step 2: Simple ECS** ✅
+- Transformed to component arrays (SoA pattern)
+- Student implemented AI system with array-based processing
+- **Surprise result**: 0.245s (24% SLOWER than OOP!)
+- Teaching moment: "ECS" alone doesn't guarantee performance
 
-**Step 3: Archetypes**
-- Explain archetype concept
-- Have student design archetype storage
-- Measure improvement (expect 10-20x total)
+**Step 3: Archetype ECS** ✅
+- Student implemented particle physics for archetype pattern
+- Dense iteration eliminating sparse filtering
+- **Result**: 0.084s (2.19x faster than OOP, 2.94x faster than Simple ECS!)
+- Validates production ECS design (Unity DOTS, Bevy, Flecs)
 
-**Pattern:**
-- Each step: Theory → Implementation → Measurement → Insight
-- Use TODO(human) for key design decisions
-- Celebrate when results surprise them
-- Connect to DoD principles learned in Phases 1-3
+**Key Learning Pattern:**
+- Built all three to compare apples-to-apples
+- Simple ECS showed the PROBLEM (sparse iteration overhead)
+- Archetype ECS showed the SOLUTION (dense component grouping)
+- Unified benchmark revealed heap allocation costs (stack 1.85x faster!)
 
 ---
 
 ## 💡 Key Insights to Emphasize
 
-### Already Learned (Phases 1-3)
+### Phases 1-3: Micro-Optimizations (2.36x total)
 1. "Memory layout drives performance more than algorithms"
 2. "Predictable > Clever (branches beat branchless here)"
 3. "SIMD needs SoA layout; compiler often auto-vectorizes"
 4. "Always measure - intuition fails often"
 
-### To Teach in Phase 4 (ECS)
+### Phase 4: Macro-Architecture (2.19x with archetypes)
 1. "Group entities by what they HAVE (components), not what they ARE (types)"
-2. "Process by what needs updating (systems), not object methods"
-3. "Cache misses dominate performance in complex scenarios"
-4. "Composition beats inheritance for data-oriented code"
+2. "'ECS' alone doesn't guarantee performance - naive ECS can be SLOWER than OOP"
+3. "Sparse iteration kills performance: AI checking 3,101 entities for 100 enemies"
+4. "Archetype optimization = dense iteration (100 enemies, no filtering!)"
+5. "Heap allocation is expensive: stack arrays 1.85x faster (pre-allocated pools)"
+6. "Validate benchmarks: dead-code elimination can falsify results"
 
 ---
 
@@ -289,6 +294,9 @@ Student will ask to save progress. Update:
 - `particle_dod_simd.c` - Student's SIMD implementation (reference quality)
 - `02_BRANCH_PREDICTION.md` - Branch prediction deep dive
 - `03_SIMD_VECTORIZATION.md` - NEON intrinsics reference
+- `04_ECS_ARCHITECTURE.md` - ECS architecture guide (OOP → Simple ECS → Archetypes)
+- `game_oop.c`, `game_ecs_simple.c`, `game_ecs_archetypes.c` - Student's implementations
+- `benchmark_ecs.c` - Unified comparison with dead-code elimination protection
 
 ---
 
@@ -298,17 +306,18 @@ When this session ends and new Claude continues:
 
 1. ✅ Read this file (CLAUDE.md)
 2. ✅ Read SESSION_PROGRESS.md completely
-3. ✅ Acknowledge student's achievements (Phases 1-3)
-4. ✅ Confirm they want to continue to Phase 4
+3. ✅ Acknowledge student's achievements (Phases 1-4 complete!)
+4. ✅ Discuss next steps (apply DoD to student's own projects, advanced topics)
 5. ✅ Use same methodology: TODO(human), insights, measurement
-6. ✅ Maintain consistency with previous teaching style
-7. ✅ Update SESSION_PROGRESS.md at session end
+6. ✅ Maintain consistency with teaching style
+7. ✅ Update SESSION_PROGRESS.md if new work done
 
 ---
 
 **Teaching DoD is about changing how students THINK about data, not just writing faster code.** 🧠
 
 *Methodology established: 2025-12-29*
+*Updated: 2025-12-30*
 *Style: Learning (Active)*
-*Phases completed: 1-3 (Memory Layout, Branch Prediction, SIMD)*
-*Next: Phase 4 (Entity-Component Systems)*
+*Phases completed: 1-4 (Memory Layout, Branch Prediction, SIMD, ECS Architecture)*
+*Status: Core DoD curriculum complete - student ready for real-world application*

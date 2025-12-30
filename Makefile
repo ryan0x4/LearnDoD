@@ -38,6 +38,9 @@ game_ecs_simple: game_ecs_simple.c
 game_ecs_archetypes: game_ecs_archetypes.c
 	$(CC) $(CFLAGS) -o game_ecs_archetypes game_ecs_archetypes.c $(LDFLAGS)
 
+benchmark_ecs: benchmark_ecs.c
+	$(CC) $(CFLAGS) -o benchmark_ecs benchmark_ecs.c $(LDFLAGS)
+
 # Run individual benchmarks
 run_oop: particle_oop
 	./particle_oop
