@@ -128,6 +128,16 @@ void enemy_update(struct Entity* self, f32 dt, struct Entity** all_entities, u32
     // Hint: Use dx = player_x - self->x, dy = player_y - self->y
     // Normalize the direction and multiply by enemy->speed
     // Handle the case where enemy is already at player position (avoid divide by zero)
+    f32 dx = player_x - self->x;
+    f32 dy = player_y - self->y;
+    f32 distance = sqrt(dx*dx + dy*dy);
+    if (distance < 0.1f) {
+        self->vx = 0;
+        self->vy = 0;
+        return;
+    }
+    self->vx = (dx / distance) * enemy->speed;
+    self->vy = (dy / distance) * enemy->speed;
 
     // Update position (after velocity is set)
     self->x += self->vx * dt;
@@ -172,16 +182,17 @@ void bullet_update(struct Entity* self, f32 dt, struct Entity** all_entities, u3
     self->x += self->vx * dt;
     self->y += self->vy * dt;
 
-    // Update lifetime
-    bullet->lifetime -= dt;
-    if (bullet->lifetime <= 0) {
-        self->alive = 0;  // Mark for removal
-    }
+    // Lifetime disabled for sustained benchmark load
+    // bullet->lifetime -= dt;
+    // if (bullet->lifetime <= 0) {
+    //     self->alive = 0;
+    // }
 
-    // Boundary check (bullets die off-screen)
-    if (self->x < 0 || self->x >= 1000.0f || self->y < 0 || self->y >= 1000.0f) {
-        self->alive = 0;
-    }
+    // Boundary wrapping (changed from death to wrapping for sustained load)
+    if (self->x < 0) self->x += 1000.0f;
+    if (self->x >= 1000.0f) self->x -= 1000.0f;
+    if (self->y < 0) self->y += 1000.0f;
+    if (self->y >= 1000.0f) self->y -= 1000.0f;
 }
 
 struct Bullet* bullet_create(f32 x, f32 y, f32 vx, f32 vy) {
@@ -216,11 +227,11 @@ void particle_update(struct Entity* self, f32 dt, struct Entity** all_entities, 
     self->x += self->vx * dt;
     self->y += self->vy * dt;
 
-    // Update lifetime
-    particle->lifetime -= dt;
-    if (particle->lifetime <= 0) {
-        self->alive = 0;
-    }
+    // Lifetime disabled for sustained benchmark load
+    // particle->lifetime -= dt;
+    // if (particle->lifetime <= 0) {
+    //     self->alive = 0;
+    // }
 
     // Boundary wrapping
     if (self->x < 0) self->x += 1000.0f;

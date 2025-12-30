@@ -29,6 +29,9 @@ particle_dod_simd: particle_dod_simd.c
 benchmark3: benchmark3.c
 	$(CC) $(CFLAGS) -o benchmark3 benchmark3.c $(LDFLAGS)
 
+game_oop: game_oop.c
+	$(CC) $(CFLAGS) -o game_oop game_oop.c $(LDFLAGS)
+
 # Run individual benchmarks
 run_oop: particle_oop
 	./particle_oop
