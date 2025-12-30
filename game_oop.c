@@ -130,14 +130,14 @@ void enemy_update(struct Entity* self, f32 dt, struct Entity** all_entities, u32
     // Handle the case where enemy is already at player position (avoid divide by zero)
     f32 dx = player_x - self->x;
     f32 dy = player_y - self->y;
-    f32 distance = sqrt(dx*dx + dy*dy);
-    if (distance < 0.1f) {
+    f32 distanceReciprocal = 1 / sqrt(dx*dx + dy*dy);
+    if (distanceReciprocal > 10.0f) {
         self->vx = 0;
         self->vy = 0;
         return;
     }
-    self->vx = (dx / distance) * enemy->speed;
-    self->vy = (dy / distance) * enemy->speed;
+    self->vx = (dx * distanceReciprocal) * enemy->speed;
+    self->vy = (dy * distanceReciprocal) * enemy->speed;
 
     // Update position (after velocity is set)
     self->x += self->vx * dt;

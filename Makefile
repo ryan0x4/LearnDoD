@@ -32,6 +32,9 @@ benchmark3: benchmark3.c
 game_oop: game_oop.c
 	$(CC) $(CFLAGS) -o game_oop game_oop.c $(LDFLAGS)
 
+game_ecs_simple: game_ecs_simple.c
+	$(CC) $(CFLAGS) -o game_ecs_simple game_ecs_simple.c $(LDFLAGS)
+
 # Run individual benchmarks
 run_oop: particle_oop
 	./particle_oop

@@ -217,7 +217,16 @@ void ai_system(struct World* world) {
         if (!world->alive[i]) continue;
         if (world->type[i] != ENTITY_ENEMY) continue;
 
-        
+        f32 dx = player_x - world->pos_x[i];
+        f32 dy = player_y - world->pos_y[i];
+        f32 distanceReciprocal = 1/sqrt(dx*dx + dy*dy);
+        if (distanceReciprocal > 10.0f) {
+            world->vel_x[i] = 0;
+            world->vel_y[i] = 0;
+            continue;
+        }
+        world->vel_x[i] = (dx * distanceReciprocal) * world->speed[i];
+        world->vel_y[i] = (dy * distanceReciprocal) * world->speed[i];
     }
 }
 
